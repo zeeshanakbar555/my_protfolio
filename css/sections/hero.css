@@ -1,0 +1,272 @@
+/* ==========================================================
+   Hero — measurements use vw so it scales like the 1280px design
+   ========================================================== */
+
+.hero {
+  position: relative;
+  height: 68vw;
+  overflow: hidden;
+}
+
+/* Grid pattern behind the hero — only ABOVE the band.
+   .hero__grid is clipped along the band's centre line (same line as the photo);
+   .hero__grid-inner is what fades/grows in after the intro. */
+.hero__grid {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64vw;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 61.4vw, 0 63.5vw);
+}
+
+.hero__grid-inner {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../assets/images/grid.svg");
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+  opacity: var(--grid-opacity);
+}
+
+.js .hero__grid-inner {
+  opacity: 0;
+}
+
+.hero__name {
+  /* lines are positioned individually */
+  position: static;
+}
+
+.hero__line {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  line-height: 0;
+  color: var(--color-brown);
+  --name-size: 6.55vw; /* equivalent font-size */
+}
+
+/* The name is drawn as SVG (converted from Integral CF), so its box is the
+   exact height of the letters — no font ascender/top spacing. */
+.hero__word {
+  display: block;
+  width: calc(var(--name-size) * var(--w) / 1200);
+  height: calc(var(--name-size) * var(--h) / 1200);
+  overflow: hidden; /* masks the letter-rise animation */
+  fill: currentColor;
+}
+
+.hero__line--first {
+  top: 22.45vw;
+  left: var(--gutter);
+}
+
+.hero__line--last {
+  top: 30.7vw;
+  right: var(--gutter);
+}
+
+/* Photo is clipped along the band's centre line so nothing shows below it
+   (the band is tilted -1.2deg: lower on the left, higher on the right) */
+.hero__photo-wrap {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 64vw;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 61.4vw, 0 63.5vw);
+  pointer-events: none;
+}
+
+.hero__photo {
+  position: absolute;
+  top: 5vw;
+  left: 21.4vw;
+  width: 59vw;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Paragraph (left) and button (right) share one row, bottoms aligned */
+.hero__bottom {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 11.75vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.hero__intro {
+  width: 27vw;
+  font-size: clamp(0.875rem, 1.15vw, 1.75rem);
+  line-height: 1.42;
+  margin-bottom: -0.21em; /* drop the line-height gap so the text's last line sits level with the button */
+}
+
+.hero__cta {
+  font-size: clamp(0.8125rem, 1.05vw, 1.5rem);
+}
+
+/* ---------- Marquee band ---------- */
+.marquee {
+  position: absolute;
+  z-index: 3;
+  top: 60.4vw;
+  left: -2vw;
+  right: -2vw;
+  transform: rotate(-1.2deg);
+}
+
+.marquee__band {
+  background: var(--color-orange);
+  overflow: hidden;
+  padding: 0.5vw 0;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 4.6vw;
+  padding-right: 4.6vw;
+}
+
+.marquee__item {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 2.5vw;
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+
+.marquee__dot {
+  flex: none;
+  width: 1.15vw;
+  height: 1.15vw;
+  border: 0.36vw solid var(--color-cream);
+  border-radius: 50%;
+}
+
+/* ---------- Tablet / mobile: stacked layout ----------
+   Order: heading → text + button → photo → band (at the bottom) */
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-h) + 1.5rem);
+    padding-bottom: 3vw;
+  }
+
+  /* Grid stops at the band's centre line (band is the last thing in the hero) */
+  .hero__grid {
+    bottom: 9vw;
+    clip-path: none;
+    height: auto;
+  }
+
+  .hero__name {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    order: 1;
+  }
+
+  .hero__line {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    --name-size: 15.5vw;
+  }
+
+  .hero__line--first {
+    align-self: flex-start;
+    padding-left: var(--gutter);
+    margin-bottom: 2.4vw;
+  }
+
+  .hero__line--last {
+    align-self: flex-end;
+    padding-right: var(--gutter);
+  }
+
+  .hero__bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    order: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin: 8vw var(--gutter) 0;
+  }
+
+  .hero__intro {
+    width: auto;
+    margin-bottom: 0;
+    font-size: clamp(0.9375rem, 3.6vw, 1.125rem);
+  }
+
+  .hero__cta {
+    font-size: 0.9375rem;
+  }
+
+  .hero__photo-wrap {
+    position: relative;
+    inset: auto;
+    order: 3;
+    height: auto;
+    margin-top: 6vw;
+    overflow: hidden; /* photo rises from below its own edge */
+    clip-path: none;
+  }
+
+  .hero__photo {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 110vw;
+    margin-left: -5vw;
+  }
+
+  .marquee {
+    position: relative;
+    top: auto;
+    order: 4;
+    margin-top: -9vw;
+    left: 0;
+    right: 0;
+    width: 104vw;
+    margin-left: -2vw;
+  }
+
+  .marquee__item {
+    font-size: 6vw;
+  }
+
+  .marquee__dot {
+    width: 2.6vw;
+    height: 2.6vw;
+    border-width: 0.8vw;
+  }
+
+  .marquee__band {
+    padding: 1.4vw 0;
+  }
+}

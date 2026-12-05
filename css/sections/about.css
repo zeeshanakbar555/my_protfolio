@@ -1,0 +1,164 @@
+/* ==========================================================
+   About + services list
+   ========================================================== */
+
+.about {
+  padding: 13vw var(--gutter) 0;
+}
+
+.about__label {
+  text-align: center;
+  font-size: clamp(1rem, 1.4vw, 1.375rem);
+  font-weight: 500;
+  margin-bottom: 2.2vw;
+}
+
+.about__text {
+  max-width: 27.5em;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(1.375rem, 2.9vw, 2.875rem);
+  line-height: 1.28;
+}
+
+.about__text .word {
+  display: inline-block;
+}
+
+.about__text .char {
+  color: var(--color-sand); /* #EABE7C */
+  transition: color 0.25s ease;
+}
+
+.about__text .char.is-on {
+  color: var(--color-brown); /* #311E10 */
+}
+
+/* ---------- Download CV ---------- */
+.about__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.about__cv {
+  gap: 0.6em;
+  padding: 0.75em 1.8em;
+  font-size: clamp(0.9375rem, 1.1vw, 1.25rem);
+  font-weight: 600;
+}
+
+.about__cv svg {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.about__cv:hover svg {
+  transform: translateY(3px);
+}
+
+/* ---------- Floating photo (follows the cursor over the paragraph) ---------- */
+.about__float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: clamp(140px, 13vw, 240px);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(49, 30, 16, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about__float {
+    display: none;
+  }
+}
+
+/* ---------- Services ---------- */
+.services {
+  margin-top: 13vw;
+  border-bottom: 1.5px solid var(--color-brown);
+}
+
+.service {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12.9vw 1fr 21.25vw;
+  align-items: center;
+  min-height: 10vw;
+  padding: 1rem 0;
+  border-top: 1.5px solid var(--color-brown);
+  isolation: isolate;
+}
+
+/* Orange fill on hover */
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-orange);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.service:hover::before {
+  transform: scaleY(1);
+}
+
+.service__num,
+.service__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.7vw;
+  line-height: 1;
+  transition: transform 0.6s var(--ease-out), color 0.4s ease;
+}
+
+.service__num {
+  color: var(--color-orange);
+  padding-left: 0.8vw;
+}
+
+.service__desc {
+  font-size: clamp(0.8125rem, 1.1vw, 1.0625rem);
+  line-height: 1.4;
+  padding-right: 0.5vw;
+}
+
+.service:hover .service__num {
+  color: var(--color-brown);
+  transform: translateX(1.2vw);
+}
+
+.service:hover .service__title {
+  transform: translateX(1.2vw);
+}
+
+@media (max-width: 900px) {
+  .about {
+    padding-top: 22vw;
+  }
+
+  .service {
+    grid-template-columns: 4.5rem 1fr;
+    row-gap: 0.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .service__num,
+  .service__title {
+    font-size: clamp(1.5rem, 6.5vw, 2.5rem);
+  }
+
+  .service__desc {
+    grid-column: 2;
+  }
+}

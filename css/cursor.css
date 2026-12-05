@@ -1,0 +1,30 @@
+/*
+  Dot cursor with inverted colors.
+  A white dot + mix-blend-mode: difference inverts whatever is beneath it:
+  black on light areas, white on dark areas, inverted hues on images.
+*/
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 50%;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+/* Touch devices: no custom cursor */
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

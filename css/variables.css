@@ -1,0 +1,36 @@
+/* Design tokens — taken from the Figma design (1280px artboard) */
+:root {
+  /* Colors */
+  --color-cream: #ece4b7;   /* page background */
+  --color-brown: #311e10;   /* text + dark sections */
+  --color-orange: #dd6031;  /* accent */
+  --color-sand: #eabe7c;    /* inputs, faded text */
+
+  --color-bg: var(--color-cream);
+  --color-text: var(--color-brown);
+
+  /* Typography */
+  --font-primary: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Integral CF", "Arial Black", sans-serif;
+  --fs-sm: clamp(0.8rem, 0.75rem + 0.2vw, 0.875rem);
+  --fs-base: clamp(0.9375rem, 0.85rem + 0.25vw, 1.0625rem);
+
+  /* Hero grid pattern */
+  --grid-size: clamp(36px, 4vw, 72px); /* size of one square */
+  --grid-opacity: 0.3;
+
+  /* Layout */
+  --gutter: clamp(1rem, 2.5vw, 3rem);
+  --header-h: clamp(64px, 5.9vw, 90px);
+
+  /* Cursor */
+  --cursor-size: 12px;
+  --cursor-hover-scale: 5;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layers */
+  --z-cursor: 9999;
+  --z-header: 100;
+}

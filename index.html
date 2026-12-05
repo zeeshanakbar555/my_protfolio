@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeeshan Akbar — MERN Stack Developer</title>
+  <meta name="description" content="Zeeshan Akbar, a Karachi based MERN Stack Developer building high-performance web applications." />
+
+  <!-- Hide intro elements until GSAP takes over (falls back to visible if scripts fail) -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { if (!window.__appReady) document.documentElement.classList.remove("js"); }, 2500);
+  </script>
+
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/integral-cf/IntegralCF-Heavy.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Body font: Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" />
+
+  <!-- Lenis base styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/cursor.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sections/hero.css" />
+  <link rel="stylesheet" href="css/sections/about.css" />
+  <link rel="stylesheet" href="css/sections/projects.css" />
+  <link rel="stylesheet" href="css/sections/contact.css" />
+</head>
+<body>
+  <!-- Dot cursor (inverts whatever is underneath) -->
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-intro>
+    <a href="#home" class="header__logo" aria-label="Zeeshan Akbar — home">
+      <svg viewBox="0 0 50 23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 22.4V15.92L10.88 7.33333V6.72H0.24V0H21.4134V6.48L10.3467 15.0667V15.68H21.2534V22.4H0ZM40.8405 22.4L39.9871 19.7067H30.8671L30.0138 22.4H21.6938L29.7738 0H41.0804L49.1871 22.4H40.8405ZM32.7604 13.76H38.0938L36.1204 7.57333H34.7338L32.7604 13.76Z" fill="currentColor"/>
+      </svg>
+    </a>
+
+    <nav class="header__nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header__social">
+      <a href="https://www.linkedin.com/in/zeeshan-akbar-457608266" class="header__icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM.24 8.25h4.5V23H.24V8.25zm7.32 0h4.31v2.02h.06c.6-1.14 2.07-2.34 4.27-2.34 4.56 0 5.4 3 5.4 6.9V23h-4.5v-7.14c0-1.7-.03-3.9-2.37-3.9-2.38 0-2.74 1.86-2.74 3.78V23h-4.5V8.25z"/></svg>
+      </a>
+      <a href="https://github.com/Zeeshanakbar444" class="header__icon" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a href="mailto:akbarzeeshan444@gmail.com" class="header__icon" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="m3 6.5 9 6.5 9-6.5"/></svg>
+      </a>
+    </div>
+
+    <button class="header__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu (opened by the 3-line button, mobile only) -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#home" class="mobile-menu__link"><span>Home</span></a>
+      <a href="#about" class="mobile-menu__link"><span>About</span></a>
+      <a href="#projects" class="mobile-menu__link"><span>Projects</span></a>
+      <a href="#contact" class="mobile-menu__link"><span>Contact</span></a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <div class="mobile-menu__social">
+        <a href="https://www.linkedin.com/in/zeeshan-akbar-457608266" class="header__icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM.24 8.25h4.5V23H.24V8.25zm7.32 0h4.31v2.02h.06c.6-1.14 2.07-2.34 4.27-2.34 4.56 0 5.4 3 5.4 6.9V23h-4.5v-7.14c0-1.7-.03-3.9-2.37-3.9-2.38 0-2.74 1.86-2.74 3.78V23h-4.5V8.25z"/></svg>
+        </a>
+        <a href="https://github.com/Zeeshanakbar444" class="header__icon" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a href="mailto:akbarzeeshan444@gmail.com" class="header__icon" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="m3 6.5 9 6.5 9-6.5"/></svg>
+        </a>
+      </div>
+      <a class="mobile-menu__email" href="mailto:akbarzeeshan444@gmail.com">akbarzeeshan444@gmail.com</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__grid" aria-hidden="true"><div class="hero__grid-inner"></div></div>
+
+      <h1 class="hero__name" aria-label="Zeeshan Akbar">
+        <span class="hero__line hero__line--first" aria-hidden="true" data-intro>
+          <svg class="hero__word" viewBox="0 0 6449.0 896" style="--w: 6449.0; --h: 896" aria-hidden="true" focusable="false">
+            <path class="hero__char" d="M0 604 388 326V301H8V28H818V291L423 570V594H812V868H0Z"/>
+            <path class="hero__char" d="M863 28H1653V289H1192V345H1635V552H1192V607H1653V868H863Z"/>
+            <path class="hero__char" d="M1713 28H2503V289H2042V345H2485V552H2042V607H2503V868H1713Z"/>
+            <path class="hero__char" d="M2546 573H2841Q2841 607 2877 624Q2913 641 2998 641Q3055 641 3082.5 629.5Q3110 618 3110 601Q3110 600 3110.5 591Q3111 582 3094.5 572.5Q3078 563 3047 559L2936 542L2890 536Q2786 521 2721.5 502Q2657 483 2610.5 430Q2564 377 2564 278Q2564 146 2670.5 73Q2777 0 2988 0Q3127 0 3221 27Q3315 54 3366 125Q3417 196 3413 321H3120Q3114 288 3081 271Q3048 254 2981 254Q2926 254 2903 266.5Q2880 279 2880 297Q2880 328 2927 334L3015 348Q3041 352 3092 358Q3202 372 3270.5 391Q3339 410 3388 463Q3437 516 3437 615Q3437 759 3328.5 827.5Q3220 896 2996 896Q2833 896 2733 864Q2633 832 2587 761Q2541 690 2546 573Z"/>
+            <path class="hero__char" d="M4403 28V868H4074V586H3809V868H3480V28H3809V310H4074V28Z"/>
+            <path class="hero__char" d="M5123 777H4800L4772 868H4433L4731 28H5191L5489 868H5150ZM5050 536 4989 335H4934L4873 536Z"/>
+            <path class="hero__char" d="M5519 28H5895L6100 408H6129V28H6449V868H6082L5869 488H5839V868H5519Z"/>
+          </svg>
+        </span>
+        <span class="hero__line hero__line--last" aria-hidden="true" data-intro>
+          <svg class="hero__word" viewBox="0 0 4960.0 840" style="--w: 4960.0; --h: 840" aria-hidden="true" focusable="false">
+            <path class="hero__char" d="M690 749H367L339 840H0L298 0H758L1056 840H717ZM617 508 556 307H501L440 508Z"/>
+            <path class="hero__char" d="M1720 840 1527 572H1509L1414 675V840H1086V0H1414V286H1434L1684 0H2047L1711 374L2053 840Z"/>
+            <path class="hero__char" d="M2981 603Q2981 711 2894 775.5Q2807 840 2614 840H2070V0H2636Q2815 0 2888.5 65.5Q2962 131 2962 228Q2962 274 2948 305Q2934 336 2913 354.5Q2892 373 2859 394V412Q2919 447 2950 492Q2981 537 2981 603ZM2399 249V335H2598Q2628 335 2638 321Q2648 307 2648 293Q2648 249 2598 249ZM2649 546Q2649 532 2639.5 517.5Q2630 503 2601 503H2399V590H2601Q2630 590 2639.5 575Q2649 560 2649 546Z"/>
+            <path class="hero__char" d="M3646 749H3323L3295 840H2956L3254 0H3714L4012 840H3673ZM3573 508 3512 307H3457L3396 508Z"/>
+            <path class="hero__char" d="M4638 840 4540 645H4371V840H4042V0H4550Q4734 0 4830.5 80Q4927 160 4927 334Q4927 412 4897.5 471.5Q4868 531 4818 571L4960 840ZM4371 402H4525Q4561 402 4579 384.5Q4597 367 4597 337Q4597 307 4579 289.5Q4561 272 4525 272H4371Z"/>
+          </svg>
+        </span>
+      </h1>
+
+      <div class="hero__photo-wrap">
+      <img class="hero__photo" src="assets/images/zeeshan.png" alt="Portrait of Zeeshan Akbar"
+           width="896" height="865" fetchpriority="high" data-intro />
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__intro" data-intro>
+          Building digital experiences that matter. I specialize in crafting high-performance web
+          applications with a focus on modern design and seamless user interactions.
+        </p>
+        <a href="#projects" class="btn hero__cta" data-intro>Explore Work</a>
+      </div>
+
+      <div class="marquee" aria-hidden="true" data-intro>
+        <div class="marquee__band">
+          <div class="marquee__track">
+            <div class="marquee__group">
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+            </div>
+            <div class="marquee__group">
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+              <span class="marquee__item">Developer</span><span class="marquee__dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <p class="about__label" data-animate="fade-up">About Me</p>
+      <h2 class="about__text">
+        Im Zeeshan Akbar, a Karachi based MERN Stack Developer with 1 year of experience in
+        React, Node.js, Express, and MongoDB. I build RESTful APIs and love turning complex
+        problems into clean, efficient solutions. Currently completing my CS degree at SMIU.
+      </h2>
+
+      <div class="about__actions" data-animate="fade-up">
+        <a class="btn about__cv" href="assets/files/Zeeshan_Akbar_Resume.pdf" download="Zeeshan_Akbar_Resume.pdf">
+          Download CV
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        </a>
+      </div>
+
+      <!-- Photo that follows the cursor while it is over the paragraph -->
+      <img class="about__float" src="assets/images/zeeshan-about.jpg" alt="" aria-hidden="true" width="430" height="712" />
+
+      <ul class="services">
+        <li class="service" data-animate="fade-up">
+          <span class="service__num">01</span>
+          <h3 class="service__title">Full Stack</h3>
+          <p class="service__desc">Building scalable, end-to-end web applications from UI to server.</p>
+        </li>
+        <li class="service" data-animate="fade-up">
+          <span class="service__num">02</span>
+          <h3 class="service__title">RESTful API</h3>
+          <p class="service__desc">Designing and implementing secure, high-performance backend APIs.</p>
+        </li>
+        <li class="service" data-animate="fade-up">
+          <span class="service__num">03</span>
+          <h3 class="service__title">Database Design</h3>
+          <p class="service__desc">Structuring and optimizing data for high-performance applications.</p>
+        </li>
+        <li class="service" data-animate="fade-up">
+          <span class="service__num">04</span>
+          <h3 class="service__title">Agile and Team</h3>
+          <p class="service__desc">Delivering features in sprint cycles and participating in code reviews.</p>
+        </li>
+        <li class="service" data-animate="fade-up">
+          <span class="service__num">05</span>
+          <h3 class="service__title">Problem Solving</h3>
+          <p class="service__desc">Troubleshooting complex issues to ensure clean, efficient code.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ FEATURED PROJECTS ============ -->
+    <section class="projects" id="projects">
+      <div class="projects__head">
+        <h2 class="projects__title" data-animate="fade-up">Featured Projects</h2>
+        <p class="projects__sub" data-animate="fade-up">
+          A selection of my recent full-stack applications, showcasing my ability to build scalable
+          backend architectures and interactive user interfaces.
+        </p>
+      </div>
+
+      <div class="projects__stage">
+        <!-- Collapsed state: 3D curved carousel (cards are built from js/data/projects.js) -->
+        <div class="projects__collapsed">
+          <div class="carousel" data-cursor="hover">
+            <div class="carousel__ring"></div>
+          </div>
+          <div class="projects__actions">
+            <button class="btn" type="button" data-view-all>View All</button>
+          </div>
+        </div>
+
+        <!-- Expanded state: "Show more" grid -->
+        <div class="projects__expanded" hidden>
+          <div class="projects__grid"></div>
+          <div class="projects__actions">
+            <button class="btn" type="button" data-show-less>Show Less</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__info">
+        <div>
+          <h2 class="contact__title" data-animate="fade-up">Lets make something interesting.</h2>
+          <p class="contact__text" data-animate="fade-up">
+            Have an idea, project, or just want to say hello? I'd love to hear what you're working on.
+          </p>
+        </div>
+        <ul class="contact__links" data-animate="fade-up">
+          <li><a href="mailto:akbarzeeshan444@gmail.com">akbarzeeshan444@gmail.com</a></li>
+          <li><a href="https://github.com/Zeeshanakbar444" target="_blank" rel="noopener">Zeeshanakbar444</a></li>
+          <li><a href="https://www.linkedin.com/in/zeeshan-akbar-457608266" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <form class="contact__form" data-animate="fade-up" novalidate>
+        <label class="field">
+          <span class="field__label">Full Name</span>
+          <input type="text" name="name" placeholder="Zeeshan Akbar" autocomplete="name" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Message</span>
+          <textarea name="message" rows="6" placeholder="Tell me about your project..." required></textarea>
+        </label>
+        <button class="btn contact__btn" type="submit">Send Message</button>
+        <p class="contact__status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <p class="footer__role">MERN Stack<br />Developer.</p>
+        <p class="footer__based">Based in Karachi, Pakistan.</p>
+      </div>
+      <div>
+        <p class="footer__label">Explore</p>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer__label">Have a project in mind?</p>
+        <a class="footer__email" href="mailto:akbarzeeshan444@gmail.com">akbarzeeshan444@gmail.com</a>
+        <p class="footer__cta">Let’s build something great.</p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/zeeshan-akbar-457608266" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Zeeshanakbar444" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="year">2026</span> Zeeshan Akbar. All rights reserved.</p>
+      <p>Built with purpose. Made to perform.</p>
+      <a href="#home" class="footer__top-link">Back to top</a>
+    </div>
+
+    <p class="footer__giant" aria-hidden="true">Zeeshan Akbar</p>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- App (plain scripts — order matters, main.js last) -->
+  <script src="js/data/projects.js"></script>
+  <script src="js/modules/smoothScroll.js"></script>
+  <script src="js/modules/cursor.js"></script>
+  <script src="js/modules/menu.js"></script>
+  <script src="js/modules/hero.js"></script>
+  <script src="js/modules/about.js"></script>
+  <script src="js/modules/projects.js"></script>
+  <script src="js/modules/contact.js"></script>
+  <script src="js/modules/footer.js"></script>
+  <script src="js/modules/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

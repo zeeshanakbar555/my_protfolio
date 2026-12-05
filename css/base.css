@@ -1,0 +1,48 @@
+body {
+  font-family: var(--font-primary);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-cream);
+}
+
+/* Hide intro elements until the GSAP intro reveals them */
+.js [data-intro] {
+  visibility: hidden;
+}
+
+/* Hide the native cursor only once the custom dot is running */
+.has-cursor,
+.has-cursor body,
+.has-cursor a,
+.has-cursor button,
+.has-cursor input,
+.has-cursor textarea {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

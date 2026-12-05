@@ -1,0 +1,183 @@
+/* ==========================================================
+   Contact
+   ========================================================== */
+
+.contact {
+  display: grid;
+  grid-template-columns: 35vw 1fr;
+  column-gap: 2.5vw;
+  padding: 15.5vw var(--gutter) 10vw;
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: 1.1vw;
+  padding-bottom: 5.6vw;
+}
+
+.contact__title {
+  max-width: 9em;
+  font-size: clamp(1.75rem, 2.85vw, 3rem);
+  line-height: 1.12;
+}
+
+.contact__text {
+  max-width: 25em;
+  margin-top: 0.9vw;
+  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+  line-height: 1.45;
+}
+
+.contact__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vw;
+  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+  font-weight: 600;
+}
+
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15vw;
+  transition: color 0.3s ease;
+}
+
+.contact__links a::before {
+  content: "";
+  flex: none;
+  width: clamp(14px, 1.5vw, 22px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-orange);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.contact__links a:hover {
+  color: var(--color-orange);
+}
+
+.contact__links a:hover::before {
+  transform: scale(0.6);
+}
+
+/* ---------- Form ---------- */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35vw;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75vw;
+}
+
+.field__label {
+  font-size: clamp(0.8125rem, 1.15vw, 1.0625rem);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: none;
+  outline: 2px solid transparent;
+  background: var(--color-sand);
+  color: var(--color-brown);
+  font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
+  transition: outline-color 0.3s ease;
+}
+
+.field input {
+  height: clamp(40px, 3.15vw, 52px);
+  padding: 0 2vw;
+  border-radius: 999px;
+}
+
+.field textarea {
+  height: clamp(160px, 15.9vw, 260px);
+  padding: 1.4vw 2vw;
+  border-radius: 1.1vw;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--color-cream);
+  opacity: 1;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline-color: var(--color-orange);
+}
+
+.field.is-invalid input,
+.field.is-invalid textarea {
+  outline-color: #b3261e;
+}
+
+.contact__btn {
+  width: 100%;
+  height: clamp(44px, 3.4vw, 56px);
+  margin-top: 0.4vw;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 600;
+}
+
+.contact__status {
+  min-height: 1.2em;
+  margin-top: -0.4vw;
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+    padding: 22vw var(--gutter) 18vw;
+  }
+
+  .contact__info {
+    padding: 0;
+    gap: 2rem;
+  }
+
+  .contact__text {
+    margin-top: 1rem;
+  }
+
+  .contact__links {
+    gap: 0.6rem;
+  }
+
+  .contact__links a {
+    gap: 0.75rem;
+  }
+
+  .contact__form {
+    gap: 1.25rem;
+  }
+
+  .field {
+    gap: 0.5rem;
+  }
+
+  .field input,
+  .field textarea {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .field textarea {
+    padding-top: 1rem;
+    border-radius: 16px;
+  }
+}
