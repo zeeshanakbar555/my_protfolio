@@ -9,7 +9,7 @@ window.PROJECTS = [{
         name: "E-Commerce Platform",
         tech: "React · Node.js · MongoDB · Express.js",
         image: "assets/images/projects/ecommerce.jfif",
-        url: "https://vercel.com/zeeshan-cc3d/ecomerce-store-gvit",
+        url: "https://ecomerce-store-gvit.vercel.app/",
     },
     {
         name: "builder construction site",
